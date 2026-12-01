@@ -10,7 +10,7 @@
     el.classList.add("reveal");
     var siblings = el.parentElement ? Array.prototype.slice.call(el.parentElement.children) : [];
     var i = Math.min(siblings.indexOf(el), 4);
-    el.style.setProperty("--d", i * 70 + "ms");
+    el.style.setProperty("--d", i * 55 + "ms");
   });
 
   if (reduce || !("IntersectionObserver" in window)) {
@@ -44,4 +44,73 @@
   }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
+
+  // ---- Celebration: a small confetti burst on the two "payoff" mockup buttons ----
+  // Lightweight in-house canvas (no library), brand colors only. Skipped under reduced motion.
+  var BRAND = ["#FFD62E", "#2A4FD6", "#7CC4F8", "#C9F5A8"]; // spark, royal, sky, mint
+  var canvas, ctx, parts = [], raf = null;
+
+  function sizeCanvas() {
+    if (!canvas) return;
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function burst(x, y) {
+    if (!canvas) {
+      canvas = document.createElement("canvas");
+      canvas.className = "confetti-canvas";
+      canvas.setAttribute("aria-hidden", "true");
+      document.body.appendChild(canvas);
+      ctx = canvas.getContext("2d");
+      sizeCanvas();
+      window.addEventListener("resize", sizeCanvas, { passive: true });
+    }
+    for (var i = 0; i < 70; i++) {
+      var a = Math.random() * Math.PI * 2;
+      var sp = 4 + Math.random() * 7;
+      parts.push({
+        x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 5,
+        g: 0.18 + Math.random() * 0.12, size: 5 + Math.random() * 6,
+        rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3,
+        color: BRAND[(Math.random() * BRAND.length) | 0], life: 0, ttl: 70 + Math.random() * 40
+      });
+    }
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+  function tick() {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+    for (var i = parts.length - 1; i >= 0; i--) {
+      var p = parts[i];
+      p.life++; p.vy += p.g; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      ctx.save();
+      ctx.globalAlpha = Math.max(0, 1 - p.life / p.ttl);
+      ctx.translate(p.x, p.y); ctx.rotate(p.rot); ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+      ctx.restore();
+      if (p.life >= p.ttl || p.y - 20 > window.innerHeight) parts.splice(i, 1);
+    }
+    if (parts.length) { raf = requestAnimationFrame(tick); }
+    else { raf = null; if (canvas) { canvas.remove(); canvas = null; ctx = null; } }
+  }
+
+  var LABEL = { checkin: "I'm here", match: "Say hi" };
+  var DONE = { checkin: "Checked in", match: "Said hi" };
+  Array.prototype.forEach.call(document.querySelectorAll(".spark-celebrate"), function (btn) {
+    btn.addEventListener("click", function () {
+      if (btn.classList.contains("is-done")) return;
+      var kind = btn.getAttribute("data-celebrate");
+      if (!reduce) {
+        var r = btn.getBoundingClientRect();
+        burst(r.left + r.width / 2, r.top + r.height / 2);
+      }
+      btn.classList.add("is-done");
+      btn.textContent = DONE[kind] || "Done";
+      setTimeout(function () {
+        btn.classList.remove("is-done");
+        btn.textContent = LABEL[kind] || "Done";
+      }, 2600);
+    });
+  });
 })();
