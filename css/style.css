@@ -544,3 +544,56 @@ html.intro-on .intro::before {
   100% { opacity: 0; transform: translate(var(--tx), 18px) scale(.3) rotate(var(--r)); }
 }
 @media (prefers-reduced-motion: reduce) { .cursor-star { display: none !important; } }
+
+/* ---------- Playful extras: tappable tiles, mascot easter egg, ambient stars, hero parallax ---------- */
+
+/* 1. Interactive interest tiles — with JS they toggle on tap, with a little bounce. */
+.js .tile { cursor: pointer; transition: transform 160ms cubic-bezier(.34,1.56,.64,1), box-shadow 160ms ease, background 160ms ease; }
+.js .tile:hover { transform: translateY(-2px); }
+.js .tile:active { transform: translateY(0) scale(.97); }
+.js .tile:focus-visible { outline: 2px solid var(--royal); outline-offset: 2px; }
+.js .tile.tapped { animation: tileBounce 320ms cubic-bezier(.34,1.56,.64,1); }
+@keyframes tileBounce {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+/* 2. Mascot easter egg — the decorative stars become clickable; a click spins them + sparks confetti. */
+.js .friend, .js .dot-star, .js .peek { pointer-events: auto; cursor: pointer; }
+.mascot-spin { animation: mascotSpin 650ms cubic-bezier(.34,1.56,.64,1) !important; }
+@keyframes mascotSpin {
+  0%   { transform: rotate(0) scale(1); }
+  55%  { transform: rotate(340deg) scale(1.22); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+/* 3. Ambient shooting stars — an occasional streak drifts across the whole page. */
+.sky-star {
+  position: fixed; z-index: 0; top: 0; left: 0; pointer-events: none;
+  width: 70px; height: 2px; border-radius: 2px;
+  background: linear-gradient(to right, transparent, color-mix(in srgb, var(--sky) 70%, var(--white)));
+  opacity: 0;
+}
+.sky-star::after {
+  content: ""; position: absolute; right: -3px; top: -2px;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--white); box-shadow: 0 0 8px 2px color-mix(in srgb, var(--sky) 60%, var(--white));
+}
+.sky-star.go { animation: skyStreak var(--dur, 1400ms) ease-in forwards; }
+@keyframes skyStreak {
+  0%   { opacity: 0; transform: translate(0, 0) rotate(18deg) scaleX(.4); }
+  12%  { opacity: .9; }
+  80%  { opacity: .9; }
+  100% { opacity: 0; transform: translate(var(--tx, 360px), var(--ty, 150px)) rotate(18deg) scaleX(1); }
+}
+
+/* 4. Hero parallax — the sparkles and mascot drift with the cursor (JS sets the offsets). */
+.js .spk, .js .hero-friend { will-change: transform, translate; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .tile.tapped { animation: none; }
+  .mascot-spin { animation: none !important; }
+  .sky-star { display: none !important; }
+  .js .spk, .js .hero-friend { transform: none !important; }
+}

@@ -156,4 +156,100 @@
       setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 760);
     }, { passive: true });
   }
+
+  // ---- Interactive interest tiles: tap to toggle, like picking interests in the app ----
+  var tiles = Array.prototype.slice.call(document.querySelectorAll(".tiles .tile"));
+  tiles.forEach(function (tile) {
+    tile.setAttribute("role", "button");
+    tile.setAttribute("tabindex", "0");
+    tile.setAttribute("aria-pressed", tile.classList.contains("on") ? "true" : "false");
+    function toggle() {
+      var on = tile.classList.toggle("on");
+      tile.setAttribute("aria-pressed", on ? "true" : "false");
+      if (!reduce) {
+        tile.classList.remove("tapped");
+        void tile.offsetWidth; // restart the bounce
+        tile.classList.add("tapped");
+      }
+    }
+    tile.addEventListener("click", toggle);
+    tile.addEventListener("keydown", function (e) {
+      if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggle(); }
+    });
+    tile.addEventListener("animationend", function () { tile.classList.remove("tapped"); });
+  });
+
+  // ---- Mascot easter egg: click a decorative star for a spin and a little spark ----
+  var mascots = Array.prototype.slice.call(
+    document.querySelectorAll(".hero-friend, .friend, .dot-star, .person .peek")
+  );
+  mascots.forEach(function (star) {
+    star.style.cursor = "pointer";
+    star.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (!reduce) {
+        var r = star.getBoundingClientRect();
+        burst(r.left + r.width / 2, r.top + r.height / 2);
+        star.classList.remove("mascot-spin");
+        void star.offsetWidth;
+        star.classList.add("mascot-spin");
+      }
+    });
+    star.addEventListener("animationend", function () { star.classList.remove("mascot-spin"); });
+  });
+
+  // ---- Ambient shooting stars: an occasional streak drifts across the page ----
+  if (!reduce) {
+    var scheduleStar = function () {
+      var wait = 8000 + Math.random() * 7000; // every 8–15s
+      setTimeout(function () {
+        if (document.hidden) { scheduleStar(); return; }
+        var s = document.createElement("span");
+        s.className = "sky-star";
+        var startX = window.innerWidth * (0.1 + Math.random() * 0.7);
+        var startY = window.innerHeight * (0.05 + Math.random() * 0.35);
+        s.style.left = startX + "px";
+        s.style.top = startY + "px";
+        s.style.setProperty("--tx", (180 + Math.random() * 260).toFixed(0) + "px");
+        s.style.setProperty("--ty", (90 + Math.random() * 140).toFixed(0) + "px");
+        s.style.setProperty("--dur", (1200 + Math.random() * 700).toFixed(0) + "ms");
+        document.body.appendChild(s);
+        requestAnimationFrame(function () { s.classList.add("go"); });
+        setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 2200);
+        scheduleStar();
+      }, wait);
+    };
+    scheduleStar();
+  }
+
+  // ---- Hero parallax: sparkles and mascot drift gently with the cursor ----
+  if (!reduce && finePointer) {
+    var hero = document.querySelector(".hero");
+    if (hero) {
+      var sparkles = Array.prototype.slice.call(hero.querySelectorAll(".spk"));
+      var mascot = hero.querySelector(".hero-friend");
+      var depths = sparkles.map(function () { return 10 + Math.random() * 14; });
+      var ticking = false, px = 0, py = 0;
+      hero.addEventListener("mousemove", function (e) {
+        var r = hero.getBoundingClientRect();
+        px = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);   // -1..1
+        py = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(function () {
+            sparkles.forEach(function (sp, i) {
+              var d = depths[i];
+              sp.style.translate = (px * d).toFixed(1) + "px " + (py * d).toFixed(1) + "px";
+            });
+            if (mascot) mascot.style.transform = "translate(" + (px * -16).toFixed(1) + "px," + (py * -16).toFixed(1) + "px)";
+            ticking = false;
+          });
+        }
+      }, { passive: true });
+      hero.addEventListener("mouseleave", function () {
+        sparkles.forEach(function (sp) { sp.style.translate = ""; });
+        if (mascot) mascot.style.transform = "";
+      });
+    }
+  }
 })();
