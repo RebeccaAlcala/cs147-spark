@@ -16,7 +16,7 @@
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="brand/tokens.css">
   <link rel="stylesheet" href="brand/components/bundle.css">
-  <link rel="stylesheet" href="css/style.css?v=5">
+  <link rel="stylesheet" href="css/style.css?v=11">
   <script>
     // Progressive enhancement: mark that JS is on, and decide whether to play the
     // intro (two stars meeting). Set here (before first paint) so there is no flash.
@@ -212,7 +212,11 @@
           <div class="dot">A4</div>
           <div class="card">
             <div class="milestone-top"><h3>Concept video</h3><span class="badge done">Done</span></div>
-            <div class="links"><a class="chip" href="https://www.youtube.com/watch?v=qs0WNObXb7Q">Watch on YouTube</a><a class="chip" href="docs/storyboard.pdf">Storyboard</a><a class="chip" href="docs/assignment-4-slides.pdf">Slides</a><a class="chip" href="docs/powerpoints/assignment-4-slides.pptx">PowerPoint</a></div>
+            <video class="milestone-video" controls preload="metadata" playsinline>
+              <source src="docs/assignment-4-concept-video.mp4" type="video/mp4">
+              Your browser can't play this video. <a href="docs/assignment-4-concept-video.mp4">Download it instead.</a>
+            </video>
+            <div class="links"><a class="chip" href="docs/assignment-4-concept-video.mp4" download>Download video</a><a class="chip" href="https://www.youtube.com/watch?v=qs0WNObXb7Q">Watch on YouTube</a><a class="chip" href="docs/storyboard.pdf">Storyboard</a><a class="chip" href="docs/assignment-4-slides.pdf">Slides</a><a class="chip" href="docs/powerpoints/assignment-4-slides.pptx">PowerPoint</a></div>
           </div>
         </li>
 
@@ -288,10 +292,10 @@
       <!-- Copy a .person card per teammate. For a photo, replace the initial with
            <img src="assets/teamphotos/name.jpg" alt="Name"> inside .avatar -->
       <div class="team">
-        <div class="card person a-red"><div class="avatar"><img src="assets/teamphotos/rebecca.jpg" alt="Rebecca A"></div><h3>Rebecca A</h3><p class="role">Class of 2027</p><img class="peek" src="assets/img/mascot/spark-teal.png" alt="" aria-hidden="true"></div>
-        <div class="card person a-yellow"><div class="avatar"><img src="assets/teamphotos/katherine.jpg" alt="Katherine K"></div><h3>Katherine K</h3><p class="role">Class of 2027</p><img class="peek" src="assets/img/mascot/spark-yellow.png" alt="" aria-hidden="true"></div>
-        <div class="card person a-green"><div class="avatar"><img src="assets/teamphotos/meredith.jpg" alt="Meredith N"></div><h3>Meredith N</h3><p class="role">Class of 2028</p><img class="peek" src="assets/img/mascot/spark-purple.png" alt="" aria-hidden="true"></div>
-        <div class="card person a-blue"><div class="avatar"><img src="assets/teamphotos/angela.jpg" alt="Angela Y"></div><h3>Angela Y</h3><p class="role">Class of 2028</p><img class="peek" src="assets/img/mascot/spark-sparkles.png" alt="" aria-hidden="true"></div>
+        <div class="card person a-red"><div class="avatar"><img src="assets/teamphotos/rebecca.jpg" alt="Rebecca A"></div><h3>Rebecca A</h3><p class="role">Class of 2027</p><div class="interests"><span class="itag"><span class="emoji">🧘</span>Yoga</span><span class="itag"><span class="emoji">🏄</span>Surfing</span></div><img class="peek" src="assets/img/mascot/spark-teal.png" alt="" aria-hidden="true"></div>
+        <div class="card person a-yellow"><div class="avatar"><img src="assets/teamphotos/katherine.jpg" alt="Katherine K"></div><h3>Katherine K</h3><p class="role">Class of 2027</p><div class="interests"><span class="itag"><span class="emoji">💃</span>Dancing</span><span class="itag"><span class="emoji">🍽️</span>Baking</span></div><img class="peek" src="assets/img/mascot/spark-yellow.png" alt="" aria-hidden="true"></div>
+        <div class="card person a-green"><div class="avatar"><img src="assets/teamphotos/meredith.jpg" alt="Meredith N"></div><h3>Meredith N</h3><p class="role">Class of 2028</p><div class="interests"><span class="itag"><span class="emoji">👩‍🍳</span>Cooking</span><span class="itag"><span class="emoji">🎹</span>Piano</span></div><img class="peek" src="assets/img/mascot/spark-purple.png" alt="" aria-hidden="true"></div>
+        <div class="card person a-blue"><div class="avatar"><img src="assets/teamphotos/angela.jpg" alt="Angela Y"></div><h3>Angela Y</h3><p class="role">Class of 2028</p><div class="interests"><span class="itag"><span class="emoji">🎨</span>Design</span><span class="itag"><span class="emoji">🏔️</span>Hiking</span></div><img class="peek" src="assets/img/mascot/spark-sparkles.png" alt="" aria-hidden="true"></div>
       </div>
     </div>
   </section>
@@ -305,6 +309,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=5"></script>
+<script src="js/main.js?v=11"></script>
 </body>
 </html>
