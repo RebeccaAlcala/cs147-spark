@@ -76,7 +76,8 @@ section { padding: 72px 0; }
 .card:nth-child(2) .step-num { background: var(--sky); border: 0; }
 .card:nth-child(3) .step-num { background: var(--spark); border: 0; }
 
-.band { background: var(--sunken); }
+.band { background: transparent; }
+.logo-band.sp-wash, .logo-band { background: transparent; }
 .pull { font-size: 28px; line-height: 36px; font-weight: 600; letter-spacing: -0.02em; max-width: 28ch; }
 
 /* Milestones */
@@ -136,11 +137,12 @@ footer img { height: 64px; width: auto; }
 }
 
 /* ---------- Hero ---------- */
-.hero { background: var(--gradient); position: relative; overflow: hidden; }
-.hero::after {
-  content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(180deg, rgba(255,255,255,0.35), rgba(255,255,255,0.78));
+/* One soft wash fixed behind the whole page, so the gradient is consistent everywhere. */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(rgba(255,255,255,0.64), rgba(255,255,255,0.64)), var(--gradient);
 }
+.hero { background: transparent; position: relative; overflow: hidden; }
 .hero-grid {
   position: relative; z-index: 1; padding: 80px 0; display: grid; gap: 40px;
   grid-template-columns: 1.1fr 1fr; align-items: center;
@@ -182,7 +184,7 @@ footer img { height: 64px; width: auto; }
 @keyframes card-in { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
 
 /* ---------- Logo band ---------- */
-.logo-band { padding: 96px 0; text-align: center; border-block: 1px solid var(--line); }
+.logo-band { padding: 96px 0; text-align: center; }
 .logo-band .wrap { display: grid; gap: 24px; justify-items: center; }
 .logo-band img { width: min(100%, 440px); height: auto; }
 .logo-band .pull {
