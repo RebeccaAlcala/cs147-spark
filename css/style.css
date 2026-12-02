@@ -186,7 +186,11 @@ footer img { height: 64px; width: auto; }
 .logo-band { padding: 96px 0; text-align: center; border-block: 1px solid var(--line); }
 .logo-band .wrap { display: grid; gap: 24px; justify-items: center; }
 .logo-band img { width: min(100%, 440px); height: auto; }
-.logo-band .pull { max-width: 22ch; }
+.logo-band .pull {
+  max-width: none;
+  font-size: clamp(1rem, 5vw, 1.75rem);
+  white-space: nowrap;
+}
 
 /* ---------- Scroll reveal and hover (content is always visible without JS) ---------- */
 .js .reveal { opacity: 0; transform: translateY(18px); }
