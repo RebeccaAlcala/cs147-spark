@@ -16,10 +16,37 @@
   <meta name="twitter:card" content="summary">
   <link rel="stylesheet" href="brand/tokens.css">
   <link rel="stylesheet" href="brand/components/bundle.css">
-  <link rel="stylesheet" href="css/style.css?v=2">
-  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="css/style.css?v=4">
+  <script>
+    // Progressive enhancement: mark that JS is on, and decide whether to play the
+    // intro (two stars meeting). Set here (before first paint) so there is no flash.
+    (function () {
+      var d = document.documentElement;
+      d.classList.add("js");
+      try {
+        var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (!reduce && !sessionStorage.getItem("spark-intro")) {
+          d.classList.add("intro-on");
+          window.__introStart = Date.now();
+          sessionStorage.setItem("spark-intro", "1");
+          // Failsafe: if the orchestration script never runs, still reveal the page.
+          setTimeout(function () { d.classList.remove("intro-on"); }, 4500);
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
+
+<!-- Intro overlay: two stars fly in, meet with a spark, and open into the logo.
+     JS-only (shown just when <html> has .intro-on), so no-JS visitors never see it. -->
+<div class="intro" aria-hidden="true">
+  <div class="intro-stage">
+    <span class="intro-star s1"><img src="assets/img/mascot/spark-teal.png" alt="" width="128" height="128"></span>
+    <span class="intro-star s2"><img src="assets/img/mascot/spark-purple.png" alt="" width="128" height="128"></span>
+    <img class="intro-logo" src="assets/img/spark-wordmark.png" alt="" width="320">
+  </div>
+</div>
 
 <!-- All links on this site are RELATIVE (no leading slash, no full URLs to our own files)
      so it can move from web.stanford.edu to hci.stanford.edu at the end of the quarter. -->
@@ -222,7 +249,7 @@
         </li>
 
         <li class="milestone now">
-          <div class="dot">A10</div>
+          <div class="dot">A10<img class="dot-star" src="assets/img/mascot/spark-energetic.png" alt="" aria-hidden="true"></div>
           <div class="card">
             <div class="milestone-top"><h3>Poster, pitch and demo video</h3><span class="badge now">In progress</span></div>
             <div class="links"><a class="chip soon" href="#milestones">Poster</a><a class="chip soon" href="#milestones">Pitch slide</a><a class="chip soon" href="#milestones">Demo video</a></div>
@@ -261,10 +288,10 @@
       <!-- Copy a .person card per teammate. For a photo, replace the initial with
            <img src="assets/teamphotos/name.jpg" alt="Name"> inside .avatar -->
       <div class="team">
-        <div class="card person"><div class="avatar"><img src="assets/teamphotos/rebecca.jpg" alt="Rebecca A"></div><h3>Rebecca A</h3><p class="role">Class of 2027</p></div>
-        <div class="card person"><div class="avatar"><img src="assets/teamphotos/katherine.jpg" alt="Katherine K"></div><h3>Katherine K</h3><p class="role">Class of 2027</p></div>
-        <div class="card person"><div class="avatar"><img src="assets/teamphotos/meredith.jpg" alt="Meredith N"></div><h3>Meredith N</h3><p class="role">Class of 2028</p></div>
-        <div class="card person"><div class="avatar"><img src="assets/teamphotos/angela.jpg" alt="Angela Y"></div><h3>Angela Y</h3><p class="role">Class of 2028</p></div>
+        <div class="card person a-red"><div class="avatar"><img src="assets/teamphotos/rebecca.jpg" alt="Rebecca A"></div><h3>Rebecca A</h3><p class="role">Class of 2027</p><img class="peek" src="assets/img/mascot/spark-teal.png" alt="" aria-hidden="true"></div>
+        <div class="card person a-yellow"><div class="avatar"><img src="assets/teamphotos/katherine.jpg" alt="Katherine K"></div><h3>Katherine K</h3><p class="role">Class of 2027</p><img class="peek" src="assets/img/mascot/spark-yellow.png" alt="" aria-hidden="true"></div>
+        <div class="card person a-green"><div class="avatar"><img src="assets/teamphotos/meredith.jpg" alt="Meredith N"></div><h3>Meredith N</h3><p class="role">Class of 2028</p><img class="peek" src="assets/img/mascot/spark-purple.png" alt="" aria-hidden="true"></div>
+        <div class="card person a-blue"><div class="avatar"><img src="assets/teamphotos/angela.jpg" alt="Angela Y"></div><h3>Angela Y</h3><p class="role">Class of 2028</p><img class="peek" src="assets/img/mascot/spark-sparkles.png" alt="" aria-hidden="true"></div>
       </div>
     </div>
   </section>
@@ -278,6 +305,6 @@
   </div>
 </footer>
 
-<script src="js/main.js?v=2"></script>
+<script src="js/main.js?v=4"></script>
 </body>
 </html>

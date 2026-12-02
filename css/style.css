@@ -150,9 +150,8 @@ footer img { height: 64px; width: auto; }
 .hero .lead { color: rgba(20, 20, 20, 0.78); }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
 .hero-logo-card {
-  background: var(--white); border-radius: var(--radius-xl);
-  box-shadow: var(--shadow-lift), inset 0 0 0 1px var(--line);
-  padding: 40px 32px; display: grid; place-items: center;
+  background: transparent; border-radius: var(--radius-xl);
+  padding: 24px 16px; display: grid; place-items: center;
 }
 .hero-logo-card img { width: min(100%, 420px); height: auto; }
 @media (max-width: 820px) {
@@ -308,7 +307,7 @@ footer img { height: 64px; width: auto; }
 /* ---------- The sparkle with a face, used as a friendly accent (decorative) ---------- */
 .friend { display: block; width: 72px; height: 72px; pointer-events: none; }
 .hero-logo-card { position: relative; }
-.hero-logo-card .hero-friend { position: absolute; top: -30px; right: -14px; width: 72px; height: 72px; rotate: 12deg; animation: bob 4.5s ease-in-out infinite; }
+.hero-logo-card .hero-friend { position: absolute; bottom: -6px; right: 2%; width: 68px; height: 68px; rotate: 12deg; animation: bob 4.5s ease-in-out infinite; }
 #about .wrap { position: relative; }
 .about-friend { position: absolute; top: 0; right: 0; width: 112px; height: 112px; rotate: -10deg; }
 .logo-band .wrap { position: relative; }
@@ -317,7 +316,7 @@ footer img { height: 64px; width: auto; }
 .logo-band .band-friend.r { right: 8%; width: 48px; height: 48px; margin-top: 0; rotate: 18deg; }
 @keyframes bob { 50% { translate: 0 -6px; } }
 @media (max-width: 820px) {
-  .hero-logo-card .hero-friend { width: 56px; height: 56px; top: -24px; right: -6px; }
+  .hero-logo-card .hero-friend { width: 52px; height: 52px; bottom: -4px; right: 4%; }
   .about-friend, .logo-band .band-friend { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .hero-friend { animation: none; } }
@@ -365,3 +364,161 @@ footer img { height: 64px; width: auto; }
 .notfound .lead { margin-inline: auto; }
 .notfound .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
 @media (prefers-reduced-motion: reduce) { .notfound-star { animation: none; } }
+
+/* ---------- Intro: two stars fly in, meet with a spark, open into the logo ---------- */
+/* Hidden by default; shown only while <html> carries .intro-on (JS, non-reduced-motion). */
+.intro { display: none; }
+html.intro-on { overflow: hidden; }
+html.intro-on body { overflow: hidden; }
+html.intro-on .intro {
+  display: grid; place-items: center;
+  position: fixed; inset: 0; z-index: 55;
+  background: var(--white); overflow: hidden;
+  transition: opacity 0.5s ease, visibility 0.5s;
+}
+html.intro-on .intro.intro-done { opacity: 0; visibility: hidden; }
+
+/* A soft sky->mint glow blooms where the two stars meet, then clears. */
+html.intro-on .intro::before {
+  content: ""; position: absolute; width: 130vmin; height: 130vmin; border-radius: 50%;
+  background: radial-gradient(circle,
+    color-mix(in srgb, var(--sky) 42%, var(--white)) 0%,
+    color-mix(in srgb, var(--mint) 30%, var(--white)) 38%,
+    var(--white) 70%);
+  opacity: 0; animation: introGlow 2.3s ease-out forwards;
+}
+@keyframes introGlow { 0%, 18% { opacity: 0; } 42% { opacity: 1; } 100% { opacity: 0; } }
+
+.intro-stage { position: relative; width: min(340px, 86vw); height: 220px; display: grid; place-items: center; }
+
+/* The two mascot stars */
+.intro-star {
+  position: absolute; top: 50%; left: 50%; width: 112px; height: 112px; margin: -56px 0 0 -56px;
+  will-change: transform, opacity;
+}
+.intro-star img { width: 100%; height: 100%; display: block; filter: drop-shadow(0 8px 16px rgba(20, 20, 20, 0.14)); }
+.intro-star.s1 { animation: flyInLeft 1.25s cubic-bezier(.22, 1, .36, 1) both; }
+.intro-star.s2 { animation: flyInRight 1.25s cubic-bezier(.22, 1, .36, 1) both; }
+
+/* Comet tails that streak behind each star, fading before they meet. */
+.intro-star::before {
+  content: ""; position: absolute; top: 50%; margin-top: -4px; height: 8px; width: 150px;
+  border-radius: var(--radius-pill); opacity: 0; pointer-events: none;
+}
+.intro-star.s1::before { right: 46px; background: linear-gradient(to left, color-mix(in srgb, var(--sky) 75%, var(--white)), transparent); animation: tail 1.25s ease-out both; }
+.intro-star.s2::before { left: 46px; background: linear-gradient(to right, color-mix(in srgb, var(--royal) 55%, var(--white)), transparent); animation: tail 1.25s ease-out both; }
+@keyframes tail { 0% { opacity: 0; } 25% { opacity: 0.85; } 68% { opacity: 0.6; } 82%, 100% { opacity: 0; } }
+
+@keyframes flyInLeft {
+  0%   { transform: translate(-64vw, -32vh) scale(.5) rotate(-42deg); opacity: 0; }
+  12%  { opacity: 1; }
+  70%  { transform: translate(-74px, 0) scale(1) rotate(10deg); opacity: 1; }
+  84%  { transform: translate(-30px, 0) scale(1.06) rotate(-5deg); }   /* meet, gentle overshoot */
+  90%  { transform: translate(-38px, 0) scale(1) rotate(0); opacity: 1; }
+  100% { transform: translate(-8px, 0) scale(.5) rotate(0); opacity: 0; } /* dissolve toward the logo */
+}
+@keyframes flyInRight {
+  0%   { transform: translate(64vw, -32vh) scale(.5) rotate(42deg); opacity: 0; }
+  12%  { opacity: 1; }
+  70%  { transform: translate(74px, 0) scale(1) rotate(-10deg); opacity: 1; }
+  84%  { transform: translate(30px, 0) scale(1.06) rotate(5deg); }
+  90%  { transform: translate(38px, 0) scale(1) rotate(0); opacity: 1; }
+  100% { transform: translate(8px, 0) scale(.5) rotate(0); opacity: 0; }
+}
+
+/* The wordmark opens from the meeting point with a soft bounce. */
+.intro-logo {
+  position: absolute; width: min(320px, 72vw); height: auto; opacity: 0;
+  transform: scale(.2); will-change: transform, opacity;
+  animation: introLogo 0.8s cubic-bezier(.34, 1.56, .64, 1) 1.05s both;
+}
+@keyframes introLogo {
+  0%   { opacity: 0; transform: scale(.2); }
+  55%  { opacity: 1; transform: scale(1.08); }
+  75%  { transform: scale(.98); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) { .intro { display: none !important; } }
+
+/* ---------- Milestones as a journey: a rail threads the dots ---------- */
+.timeline { position: relative; }
+.milestone { position: relative; }
+.milestone .dot { position: relative; z-index: 1; }
+/* Connector running from each dot down to the next. */
+.milestone:not(:last-child)::before {
+  content: ""; position: absolute; left: 20px; top: 20px;
+  width: 3px; height: calc(100% + 24px); transform: translateX(-50%);
+  background: var(--line); border-radius: var(--radius-pill); z-index: 0;
+}
+/* Once a step is done, its outgoing segment fills royal->mint, like progress. */
+.milestone.done:not(:last-child)::before {
+  background: linear-gradient(to bottom,
+    color-mix(in srgb, var(--royal) 58%, var(--mint)),
+    color-mix(in srgb, var(--royal) 72%, var(--mint)));
+}
+/* The live milestone gets a little energetic star that bobs. */
+.milestone .dot-star {
+  position: absolute; top: -16px; right: -14px; width: 30px; height: 30px;
+  filter: drop-shadow(0 3px 6px rgba(20, 20, 20, 0.18));
+  animation: dotStar 2.6s ease-in-out infinite;
+}
+@keyframes dotStar {
+  0%, 100% { transform: translateY(0) rotate(-6deg); }
+  50% { transform: translateY(-5px) rotate(6deg); }
+}
+
+/* ---------- Team cards with character ---------- */
+.person {
+  position: relative; overflow: visible;
+  background: color-mix(in srgb, var(--accent, var(--app-blue)) 45%, var(--white));
+  box-shadow: var(--shadow-soft), inset 0 0 0 1px rgba(20, 20, 20, 0.06);
+}
+.person .avatar { box-shadow: 0 0 0 3px var(--white); }
+/* Soft card tints from the updated app palette (its tag / "space hero" fills).
+   Kept here, not in the six-color brand kit. */
+:root {
+  --app-red: #FAD0CB; --app-orange: #FDD9B8; --app-yellow: #FDECC2;
+  --app-green: #BFE6C8; --app-blue: #C9D6FF; --app-purple: #E7CDFB;
+}
+.person.a-red    { --accent: var(--app-red); }
+.person.a-orange { --accent: var(--app-orange); }
+.person.a-yellow { --accent: var(--app-yellow); }
+.person.a-green  { --accent: var(--app-green); }
+.person.a-blue   { --accent: var(--app-blue); }
+.person.a-purple { --accent: var(--app-purple); }
+/* A different star peeks out from behind each card on hover. */
+.person .peek {
+  position: absolute; top: -18px; right: 14px; width: 54px; height: 54px; z-index: 2;
+  opacity: 0; transform: translateY(12px) scale(.6) rotate(-12deg); pointer-events: none;
+  filter: drop-shadow(0 6px 12px rgba(20, 20, 20, 0.16));
+  transition: opacity 0.25s ease, transform 0.3s cubic-bezier(.34, 1.56, .64, 1);
+}
+.person:hover, .person:focus-within { transform: translateY(-5px) rotate(-1.2deg); }
+.person:hover .peek, .person:focus-within .peek { opacity: 1; transform: translateY(0) scale(1) rotate(6deg); }
+
+/* ---------- Playful scroll entrances (bounce / slide, upgrading the fade) ---------- */
+.js .milestone.reveal { transform: translateY(16px) translateX(-14px); }
+.js .person.reveal { transform: translateY(16px) scale(.92); }
+/* A small shooting star streaks past each section heading as it appears. */
+.section-head { position: relative; }
+.section-head::after {
+  content: ""; position: absolute; top: 4px; left: 0; width: 58px; height: 4px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(to right, transparent, var(--sky));
+  opacity: 0; pointer-events: none;
+}
+.js .section-head.in::after { animation: shoot 0.9s ease-out 0.15s both; }
+@keyframes shoot {
+  0%   { opacity: 0; transform: translate(-24px, 12px) scaleX(.4); }
+  28%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(240px, -26px) scaleX(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .milestone .dot-star { animation: none; }
+  .person:hover, .person:focus-within { transform: none; }
+  .person .peek { transition: none; }
+  .js .section-head.in::after { animation: none; opacity: 0; }
+  .js .milestone.reveal, .js .person.reveal { transform: none; }
+}

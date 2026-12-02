@@ -113,4 +113,22 @@
       }, 2600);
     });
   });
+
+  // ---- Intro: two stars fly in, meet with a spark, and open into the logo ----
+  // The CSS animation (stars + logo) is driven by the .intro-on class set in <head>.
+  // Here we only add the spark at the meeting point and lift the curtain when it's done.
+  var introEl = document.querySelector(".intro");
+  if (introEl && document.documentElement.classList.contains("intro-on")) {
+    var introStart = window.__introStart || Date.now();
+    var at = function (t, fn) { setTimeout(fn, Math.max(0, t - (Date.now() - introStart))); };
+
+    at(1040, function () {
+      if (!reduce) burst(window.innerWidth / 2, window.innerHeight * 0.48); // the spark where they meet
+    });
+    at(2350, function () { introEl.classList.add("intro-done"); });        // fade the overlay
+    at(2900, function () {                                                  // reveal the page
+      document.documentElement.classList.remove("intro-on");
+      if (introEl.parentNode) introEl.parentNode.removeChild(introEl);
+    });
+  }
 })();
