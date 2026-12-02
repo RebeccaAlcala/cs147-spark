@@ -131,4 +131,29 @@
       if (introEl.parentNode) introEl.parentNode.removeChild(introEl);
     });
   }
+
+  // ---- Cursor stardust: a gentle trail of little stars follows the pointer ----
+  // Only on devices with a real pointer, and never under reduced motion.
+  var finePointer = window.matchMedia && window.matchMedia("(pointer: fine)").matches;
+  if (!reduce && finePointer) {
+    var STAR_COLORS = ["#7CC4F8", "#C9F5A8", "#2A4FD6", "#E7CDFB", "#FAD0CB", "#FFD62E"];
+    var lastX = 0, lastY = 0, lastT = 0;
+    document.addEventListener("mousemove", function (e) {
+      var now = performance.now ? performance.now() : Date.now();
+      var dx = e.clientX - lastX, dy = e.clientY - lastY;
+      if (now - lastT < 45 || dx * dx + dy * dy < 90) return; // throttle by time and distance
+      lastT = now; lastX = e.clientX; lastY = e.clientY;
+      var size = 6 + Math.random() * 8;
+      var s = document.createElement("span");
+      s.className = "cursor-star";
+      s.style.left = (e.clientX - size / 2) + "px";
+      s.style.top = (e.clientY - size / 2) + "px";
+      s.style.width = s.style.height = size + "px";
+      s.style.background = STAR_COLORS[(Math.random() * STAR_COLORS.length) | 0];
+      s.style.setProperty("--tx", ((Math.random() - 0.5) * 20).toFixed(1) + "px");
+      s.style.setProperty("--r", ((Math.random() * 140 - 70) | 0) + "deg");
+      document.body.appendChild(s);
+      setTimeout(function () { if (s.parentNode) s.parentNode.removeChild(s); }, 760);
+    }, { passive: true });
+  }
 })();

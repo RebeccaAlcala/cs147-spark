@@ -78,6 +78,13 @@ section { padding: 72px 0; }
 
 .band { background: transparent; }
 .logo-band.sp-wash, .logo-band { background: transparent; }
+/* Delicate, edge-fading dividers keep sections distinct on the uniform wash. */
+#about, #how, #milestones, #team, .logo-band { position: relative; }
+#about::before, #how::before, #milestones::before, #team::before, .logo-band::before {
+  content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: min(920px, 86%); height: 1px; pointer-events: none;
+  background: linear-gradient(to right, transparent, rgba(20, 20, 20, 0.12), transparent);
+}
 .pull { font-size: 28px; line-height: 36px; font-weight: 600; letter-spacing: -0.02em; max-width: 28ch; }
 
 /* Milestones */
@@ -524,3 +531,16 @@ html.intro-on .intro::before {
   .js .section-head.in::after { animation: none; opacity: 0; }
   .js .milestone.reveal, .js .person.reveal { transform: none; }
 }
+
+/* ---------- Cursor stardust: a little trail of stars follows the pointer ---------- */
+.cursor-star {
+  position: fixed; z-index: 70; pointer-events: none;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  animation: cursorStar 0.75s ease-out forwards;
+}
+@keyframes cursorStar {
+  0%   { opacity: 0; transform: translate(0, 0) scale(.4) rotate(0); }
+  22%  { opacity: 0.95; transform: translate(calc(var(--tx) * .3), 2px) scale(1) rotate(calc(var(--r) * .3)); }
+  100% { opacity: 0; transform: translate(var(--tx), 18px) scale(.3) rotate(var(--r)); }
+}
+@media (prefers-reduced-motion: reduce) { .cursor-star { display: none !important; } }
