@@ -4,3 +4,4 @@ node_modules/
 
 # Large media deployed to AFS via rsync, kept out of git to keep the repo light
 docs/assignment-4-concept-video.mp4
+docs/assignment-10-demo-video.mp4
